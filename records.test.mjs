@@ -12,7 +12,7 @@ test('来件各自有可复查的原始记录编号', () => {
   }
 });
 
-const references = [["segments", "project", "projects"], ["station_logs", "station", "stations"], ["station_logs", "segment", "segments"]];
+const references = [["segments", "project", "projects"], ["station_logs", "station", "stations"], ["station_logs", "segment", "segments"], ["licenses", "replaces", "licenses"], ["bookings", "grant", "grants"], ["bookings", "segment", "segments"], ["deliveries", "segment", "segments"], ["grant_notices", "grant", "grants"], ["station_logs", "replaces", "station_logs"]];
 for (const [source, field, target] of references) {
   test(`${source}.${field} 的标识在 ${target} 中有来源`, () => {
     const ids = new Set(all[target].map(row => row.id));
@@ -40,4 +40,14 @@ test('本地回报接口按外部原样交付报文', async () => {
     server.closeAllConnections();
     await closed;
   }
+});
+
+test('合成来件含可以交叉核对的原始事实', () => {
+  const pending = all.station_logs.find(item => item.status === 'not_found');
+  const finished = all.station_logs.find(item => item.station === pending.station && item.site_run === pending.site_run && item.status === 'finished');
+  assert.ok(finished.received > pending.day);
+  assert.ok(all.station_logs.some(item => item.station !== pending.station && item.site_run === pending.site_run));
+  assert.ok(all.deliveries.some(item => item.public && item.received === null));
+  const updated = all.licenses.find(item => item.replaces);
+  assert.equal(updated.artifact, finished.artifact);
 });

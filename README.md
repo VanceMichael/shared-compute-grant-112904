@@ -14,3 +14,5 @@
 使用 Node.js 22.23.4。`npm run records` 查看资料类别和数量，`npm run records -- projects` 查看一组原始内容，`npm test` 检查记录编号及引用。
 
 `npm run reports` 在本机 8081 端口提供回报资料。`GET /reports/R1` 读取一条 `station_logs` 原始报文。`PORT` 可改监听端口。接口逐条提供原始事实，编号不存在时返回 404。
+
+`bookings` 是合作方带来的原预约，提议尚未占用已确认权益。`lock` 是资助保留的日序范围。`grant_notices` 可撤回未来资助，仍有在途但无法确认用量的尝试还须核定发生日和原条款。`deliveries.received` 是接收方实际收到的时间，空值表示没有回执。仅有公开许可、对团队交付或提议公开均不能视作已经公开。站账更正通过 `replaces` 标识旧记录。

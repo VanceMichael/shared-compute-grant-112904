@@ -4,7 +4,14 @@
       "id": "P1",
       "team": "lab-a",
       "purpose": "formal",
-      "allow_switch": true
+      "allow_switch": true,
+      "whole_path": [
+        "s1",
+        "s2"
+      ],
+      "standalone": [
+        "s3"
+      ]
     },
     {
       "id": "P2",
@@ -58,7 +65,8 @@
         "X"
       ],
       "quantity": 180,
-      "purpose": "prepare"
+      "purpose": "prepare",
+      "input": "data-a"
     },
     {
       "id": "s2",
@@ -71,7 +79,8 @@
         "Z"
       ],
       "quantity": 210,
-      "purpose": "compute"
+      "purpose": "compute",
+      "input_from": "s1"
     },
     {
       "id": "s3",
@@ -144,7 +153,25 @@
         2,
         12
       ],
-      "issued": 6
+      "issued": 6,
+      "replaces": "LI2"
+    },
+    {
+      "id": "LI4",
+      "artifact": "output-b",
+      "owner": "licensor-a",
+      "purposes": [
+        "compute",
+        "public"
+      ],
+      "sites": [
+        "Y"
+      ],
+      "days": [
+        7,
+        12
+      ],
+      "issued": 7
     }
   ],
   "grants": [
@@ -158,7 +185,11 @@
       ],
       "purpose": "formal",
       "requires_public": true,
-      "differs_from": null
+      "differs_from": null,
+      "lock": [
+        1,
+        8
+      ]
     },
     {
       "id": "F-B",
@@ -170,7 +201,11 @@
       ],
       "purpose": "formal",
       "requires_public": false,
-      "differs_from": "F-A"
+      "differs_from": "F-A",
+      "lock": [
+        2,
+        11
+      ]
     },
     {
       "id": "F-C",
@@ -181,7 +216,11 @@
       ],
       "purpose": "formal",
       "requires_public": false,
-      "differs_from": null
+      "differs_from": null,
+      "lock": [
+        1,
+        10
+      ]
     }
   ],
   "station_logs": [
@@ -216,7 +255,8 @@
       "day": 5,
       "usage": 160,
       "artifact": "output-a",
-      "charge_line": "XC-77"
+      "charge_line": "XC-77",
+      "received": 5
     },
     {
       "id": "R4",
@@ -238,7 +278,8 @@
       "day": 7,
       "usage": 192,
       "artifact": "output-b",
-      "charge_line": "YC-20"
+      "charge_line": "YC-20",
+      "received": 7
     },
     {
       "id": "R6",
@@ -249,7 +290,70 @@
       "day": 8,
       "usage": 198,
       "artifact": "output-b",
-      "charge_line": "YC-20"
+      "charge_line": "YC-20",
+      "replaces": "R5"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "B1",
+      "project": "P1",
+      "segment": "s1",
+      "station": "X",
+      "grant": "F-C",
+      "minutes": 180,
+      "day": 2,
+      "status": "confirmed"
+    },
+    {
+      "id": "B2",
+      "project": "P1",
+      "segment": "s2",
+      "station": "Y",
+      "grant": "F-A",
+      "minutes": 210,
+      "day": 2,
+      "status": "confirmed"
+    },
+    {
+      "id": "B3",
+      "project": "P2",
+      "segment": "s4",
+      "station": "Y",
+      "grant": "F-B",
+      "minutes": 150,
+      "day": 6,
+      "status": "proposed"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "D1",
+      "project": "P1",
+      "segment": "s2",
+      "artifact": "output-b",
+      "audience": "lab-a",
+      "received": 7,
+      "public": false
+    },
+    {
+      "id": "D2",
+      "project": "P1",
+      "segment": "s2",
+      "artifact": "output-b",
+      "audience": "public-repository",
+      "received": null,
+      "public": true
+    }
+  ],
+  "grant_notices": [
+    {
+      "id": "GN1",
+      "grant": "F-A",
+      "day": 6,
+      "withdraws_future": true,
+      "charges_before": 6,
+      "retains_consumed": true
     }
   ]
 }
