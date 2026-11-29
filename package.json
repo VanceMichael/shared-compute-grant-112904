@@ -1,0 +1,13 @@
+{
+  "name": "shared-compute-grant",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": "22.23.4"
+  },
+  "scripts": {
+    "records": "node inspect.mjs",
+    "test": "node --test records.test.mjs",
+    "reports": "node reports.mjs"
+  }
+}

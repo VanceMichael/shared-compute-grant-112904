@@ -1,0 +1,255 @@
+{
+  "projects": [
+    {
+      "id": "P1",
+      "team": "lab-a",
+      "purpose": "formal",
+      "allow_switch": true
+    },
+    {
+      "id": "P2",
+      "team": "lab-b",
+      "purpose": "formal",
+      "allow_switch": false
+    }
+  ],
+  "stations": [
+    {
+      "id": "X",
+      "capabilities": [
+        "prepare",
+        "compute"
+      ],
+      "window": [
+        1,
+        12
+      ],
+      "capacity": 440
+    },
+    {
+      "id": "Y",
+      "capabilities": [
+        "compute"
+      ],
+      "window": [
+        2,
+        9
+      ],
+      "capacity": 270
+    },
+    {
+      "id": "Z",
+      "capabilities": [
+        "compute"
+      ],
+      "window": [
+        5,
+        13
+      ],
+      "capacity": 195
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "project": "P1",
+      "requires": [],
+      "sites": [
+        "X"
+      ],
+      "quantity": 180,
+      "purpose": "prepare"
+    },
+    {
+      "id": "s2",
+      "project": "P1",
+      "requires": [
+        "s1"
+      ],
+      "sites": [
+        "Y",
+        "Z"
+      ],
+      "quantity": 210,
+      "purpose": "compute"
+    },
+    {
+      "id": "s3",
+      "project": "P1",
+      "requires": [],
+      "sites": [
+        "X"
+      ],
+      "quantity": 90,
+      "purpose": "compute"
+    },
+    {
+      "id": "s4",
+      "project": "P2",
+      "requires": [],
+      "sites": [
+        "Y",
+        "Z"
+      ],
+      "quantity": 150,
+      "purpose": "compute"
+    }
+  ],
+  "licenses": [
+    {
+      "id": "LI1",
+      "artifact": "data-a",
+      "owner": "licensor-a",
+      "purposes": [
+        "prepare"
+      ],
+      "sites": [
+        "X"
+      ],
+      "days": [
+        1,
+        8
+      ],
+      "issued": 1
+    },
+    {
+      "id": "LI2",
+      "artifact": "output-a",
+      "owner": "licensor-a",
+      "purposes": [
+        "compute",
+        "public"
+      ],
+      "sites": [
+        "Y",
+        "Z"
+      ],
+      "days": [
+        2,
+        12
+      ],
+      "issued": 1
+    },
+    {
+      "id": "LI3",
+      "artifact": "output-a",
+      "owner": "licensor-a",
+      "purposes": [
+        "compute"
+      ],
+      "sites": [
+        "Y"
+      ],
+      "days": [
+        2,
+        12
+      ],
+      "issued": 6
+    }
+  ],
+  "grants": [
+    {
+      "id": "F-A",
+      "sponsor": "sponsor-a",
+      "capacity": 320,
+      "eligible": [
+        "X",
+        "Y"
+      ],
+      "purpose": "formal",
+      "requires_public": true,
+      "differs_from": null
+    },
+    {
+      "id": "F-B",
+      "sponsor": "sponsor-b",
+      "capacity": 270,
+      "eligible": [
+        "Y",
+        "Z"
+      ],
+      "purpose": "formal",
+      "requires_public": false,
+      "differs_from": "F-A"
+    },
+    {
+      "id": "F-C",
+      "sponsor": "sponsor-c",
+      "capacity": 190,
+      "eligible": [
+        "X"
+      ],
+      "purpose": "formal",
+      "requires_public": false,
+      "differs_from": null
+    }
+  ],
+  "station_logs": [
+    {
+      "id": "R1",
+      "station": "X",
+      "site_run": "7",
+      "segment": "s1",
+      "status": "submitted",
+      "day": 2,
+      "usage": null,
+      "artifact": null,
+      "charge_line": null
+    },
+    {
+      "id": "R2",
+      "station": "X",
+      "site_run": "7",
+      "segment": "s1",
+      "status": "not_found",
+      "day": 4,
+      "usage": null,
+      "artifact": null,
+      "charge_line": null
+    },
+    {
+      "id": "R3",
+      "station": "X",
+      "site_run": "7",
+      "segment": "s1",
+      "status": "finished",
+      "day": 5,
+      "usage": 160,
+      "artifact": "output-a",
+      "charge_line": "XC-77"
+    },
+    {
+      "id": "R4",
+      "station": "Y",
+      "site_run": "7",
+      "segment": "s2",
+      "status": "submitted",
+      "day": 5,
+      "usage": null,
+      "artifact": null,
+      "charge_line": null
+    },
+    {
+      "id": "R5",
+      "station": "Y",
+      "site_run": "7",
+      "segment": "s2",
+      "status": "finished",
+      "day": 7,
+      "usage": 192,
+      "artifact": "output-b",
+      "charge_line": "YC-20"
+    },
+    {
+      "id": "R6",
+      "station": "Y",
+      "site_run": "7",
+      "segment": "s2",
+      "status": "bill_adjustment",
+      "day": 8,
+      "usage": 198,
+      "artifact": "output-b",
+      "charge_line": "YC-20"
+    }
+  ]
+}
