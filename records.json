@@ -292,6 +292,19 @@
       "artifact": "output-b",
       "charge_line": "YC-20",
       "replaces": "R5"
+    },
+    {
+      "id": "R7",
+      "station": "Y",
+      "site_run": "7",
+      "segment": "s2",
+      "status": "finished",
+      "day": 7,
+      "received": 9,
+      "usage": 192,
+      "artifact": "output-b",
+      "charge_line": "YC-20",
+      "duplicate_of": "R5"
     }
   ],
   "bookings": [
@@ -303,7 +316,11 @@
       "grant": "F-C",
       "minutes": 180,
       "day": 2,
-      "status": "confirmed"
+      "status": "confirmed",
+      "window": [
+        2,
+        5
+      ]
     },
     {
       "id": "B2",
@@ -313,7 +330,11 @@
       "grant": "F-A",
       "minutes": 210,
       "day": 2,
-      "status": "confirmed"
+      "status": "confirmed",
+      "window": [
+        5,
+        8
+      ]
     },
     {
       "id": "B3",
@@ -323,7 +344,11 @@
       "grant": "F-B",
       "minutes": 150,
       "day": 6,
-      "status": "proposed"
+      "status": "proposed",
+      "window": [
+        5,
+        8
+      ]
     }
   ],
   "deliveries": [
